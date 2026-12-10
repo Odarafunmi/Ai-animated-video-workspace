@@ -1,0 +1,34 @@
+{
+  "name": "psychology-shorts-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion production engine for serialized behavioral-psychology Shorts (1080x1920, 30fps).",
+  "scripts": {
+    "start": "remotion studio src/index.ts --port 3000",
+    "studio": "remotion studio src/index.ts --port 3000",
+    "build": "remotion bundle src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render:ep1": "remotion render src/index.ts S1-EP1 out/S1_EP1.mp4",
+    "render:series1": "remotion render src/index.ts S1-COMPILATION out/S1_COMPILATION.mp4",
+    "render:stills": "remotion still src/index.ts S1-EP1 out/stills/S1_EP1_scene01.png --frame=30",
+    "assets": "node scripts/generate-placeholders.mjs",
+    "audio": "node scripts/generate-placeholder-audio.mjs",
+    "timing": "node scripts/match-voiceover-timing.mjs",
+    "manifest": "node scripts/asset-report.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.5",
+    "@remotion/cli": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "1.2.7",
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "sharp": "0.34.3",
+    "typescript": "5.9.2"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+.remotion/
+*.log
+.DS_Store
+.env
+.env.*
+.cache/
+stills/
+build/
+*.mp4
