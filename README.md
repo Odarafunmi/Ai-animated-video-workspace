@@ -15,21 +15,51 @@ Remotion production engine for the serialized behavioral-psychology Shorts descr
 ## Quick start
 
 ```bash
-npm install
-npm run assets      # generate placeholder textures + scene art (already committed)
-npm run audio       # generate placeholder VO bed + SFX      (already committed)
-npm start           # Remotion Studio on http://localhost:3000
+npm install          # first time only
+npm start            # Remotion Studio → http://localhost:3000
+npm run render:ep1   # → out/S1_EP1.mp4
 ```
 
-Render:
+That is the whole path from clone to mp4. The placeholder assets are already
+committed, so nothing needs generating first — `npm run assets` / `npm run audio`
+exist to (re)build them and are safe to skip.
+
+### Rendering
+
+| Command | Output |
+| :-- | :-- |
+| `npm run render:ep1` | `out/S1_EP1.mp4` — Series 1, Part 1 (27.0 s) |
+| `npm run render:ep2` | `out/S2_EP1.mp4` — Series 2, Part 1 (23.0 s) |
+| `npm run render:series1` | `out/S1_COMPILATION.mp4` — long-form cut |
+| `npm run render:series2` | `out/S2_COMPILATION.mp4` |
+| `npm run render:all` | all four of the above |
+| `npm run render:stills` | one 1080×1920 PNG at frame 30 |
+
+Any composition can also be rendered directly, with extras Remotion supports:
 
 ```bash
-npm run render:ep1        # → out/S1_EP1.mp4      (1080x1920, 30fps)
-npm run render:series1    # → out/S1_COMPILATION.mp4
-npm run render:stills     # a single frame, for thumbnails / QA
+npx remotion render src/index.ts S1-EP1 out/S1_EP1_60fps.mp4 --fps=60
+npx remotion render src/index.ts S1-EP1 out/preview.mp4 --scale=0.5
+npx remotion render src/index.ts S1-EP1 out/frames --sequence --image-format=png
+npx remotion still  src/index.ts S1-EP1 out/thumb.png --frame=520
 ```
 
----
+**Requirements:** Node 18+ and ~2 GB free disk. On first render Remotion downloads
+its own headless Chrome (~150 MB) from `remotion.media` — if that host is blocked,
+point it at a local browser once instead:
+
+```bash
+npx remotion browser ensure                    # normal case, downloads once
+export REMOTION_BROWSER_EXECUTABLE=/path/to/chrome   # or use a system Chrome
+```
+
+If you set `REMOTION_BROWSER_EXECUTABLE`, every `npm run render:*` picks it up.
+Linux also needs the usual Chrome shared libs (`libnss3`, `libnspr4`,
+`libatk-1.0`, `libgbm`); Remotion prints exactly which one is missing if not.
+
+Renders are deterministic — the same commit always produces the same frames — so
+`--concurrency` only affects speed. `remotion.config.ts` pins it to 2 for this
+sandbox's 2-core box; raise it on a bigger machine.
 
 ## Compositions
 

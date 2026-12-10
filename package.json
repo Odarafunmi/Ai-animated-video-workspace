@@ -8,13 +8,16 @@
     "studio": "remotion studio src/index.ts --port 3000",
     "build": "remotion bundle src/index.ts",
     "typecheck": "tsc --noEmit",
-    "render:ep1": "remotion render src/index.ts S1-EP1 out/S1_EP1.mp4",
-    "render:series1": "remotion render src/index.ts S1-COMPILATION out/S1_COMPILATION.mp4",
-    "render:stills": "remotion still src/index.ts S1-EP1 out/stills/S1_EP1_scene01.png --frame=30",
     "assets": "node scripts/generate-placeholders.mjs",
     "audio": "node scripts/generate-placeholder-audio.mjs",
     "timing": "node scripts/match-voiceover-timing.mjs",
-    "manifest": "node scripts/asset-report.mjs"
+    "manifest": "node scripts/asset-report.mjs",
+    "render:ep1": "remotion render src/index.ts S1-EP1 out/S1_EP1.mp4",
+    "render:ep2": "remotion render src/index.ts S2-EP1 out/S2_EP1.mp4",
+    "render:series1": "remotion render src/index.ts S1-COMPILATION out/S1_COMPILATION.mp4",
+    "render:series2": "remotion render src/index.ts S2-COMPILATION out/S2_COMPILATION.mp4",
+    "render:stills": "remotion still src/index.ts S1-EP1 out/stills/S1_EP1_scene01.png --frame=30",
+    "render:all": "npm run render:ep1 && npm run render:ep2 && npm run render:series1 && npm run render:series2"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.5",
